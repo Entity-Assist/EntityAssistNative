@@ -9,52 +9,43 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 
 @Entity
 @Table(name = "entityassist_native_smoke")
-public class SmokeRow extends BaseEntity<SmokeRow, SmokeRow.Builder, String>
-{
+public class SmokeRow extends BaseEntity<SmokeRow, SmokeRow.Builder, String> {
     @Id
     private String id;
+
     private String label;
 
-    public SmokeRow()
-    {
-    }
+    public SmokeRow() {}
 
     @Override
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
     @Override
-    public SmokeRow setId(String id)
-    {
+    public SmokeRow setId(String id) {
         this.id = id;
         return this;
     }
 
-    String label()
-    {
+    String label() {
         return label;
     }
 
-    public static final class Builder extends QueryBuilder<Builder, SmokeRow, String>
-    {
+    public static final class Builder extends QueryBuilder<Builder, SmokeRow, String> {
         private final CriteriaBuilder criteriaBuilder;
 
-        Builder(CriteriaBuilder criteriaBuilder)
-        {
+        Builder(CriteriaBuilder criteriaBuilder) {
             this.criteriaBuilder = criteriaBuilder;
         }
 
         @Override
-        public CriteriaBuilder getCriteriaBuilder()
-        {
+        public CriteriaBuilder getCriteriaBuilder() {
             return criteriaBuilder;
         }
 
         @Override
-        public boolean isIdGenerated()
-        {
+        public boolean isIdGenerated() {
             return false;
         }
     }

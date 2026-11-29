@@ -10,14 +10,10 @@ import org.hibernate.reactive.provider.ReactiveServiceRegistryBuilder;
 import java.time.Duration;
 import java.util.UUID;
 
-final class PostgresSmoke
-{
-    private PostgresSmoke()
-    {
-    }
+final class PostgresSmoke {
+    private PostgresSmoke() {}
 
-    static void run()
-    {
+    static void run() {
         String id = UUID.randomUUID().toString();
         var registry = new ReactiveServiceRegistryBuilder()
                 .applySetting("jakarta.persistence.jdbc.url", requiredEnvironment("EA_POSTGRES_URL"))
@@ -32,44 +28,41 @@ final class PostgresSmoke
         try (var factory = new MetadataSources(registry)
                 .addAnnotatedClass(SmokeRow.class)
                 .buildMetadata()
-                .buildSessionFactory())
-        {
+                .buildSessionFactory()) {
             var reactive = factory.unwrap(Mutiny.SessionFactory.class);
-            var row = reactive.withTransaction((session, transaction) ->
-                    session.createNativeQuery("""
+            var row = reactive.withTransaction((session, transaction) -> session.createNativeQuery("""
                             create temporary table entityassist_native_smoke (
                                 id varchar(36) primary key, label varchar(80) not null
                             ) on commit drop
-                            """).executeUpdate()
+                            """)
+                            .executeUpdate()
                             .chain(() -> session.createNativeQuery("""
                                     insert into entityassist_native_smoke (id, label)
                                     values (:id, 'native smoke'), ('decoy', 'decoy')
-                                    """).setParameter("id", id).executeUpdate())
+                                    """)
+                                    .setParameter("id", id)
+                                    .executeUpdate())
                             .chain(() -> {
                                 var builder = new SmokeRow.Builder(factory.getCriteriaBuilder());
                                 builder.setSession(session);
                                 builder.setEntity(new SmokeRow());
                                 return builder.where("id", Operand.Equals, id).get();
-                            })
-            ).await().atMost(Duration.ofSeconds(30));
+                            }))
+                    .await()
+                    .atMost(Duration.ofSeconds(30));
 
-            if (!id.equals(row.getId()) || !"native smoke".equals(row.label()))
-            {
+            if (!id.equals(row.getId()) || !"native smoke".equals(row.label())) {
                 throw new IllegalStateException("EntityAssist returned an unexpected PostgreSQL row");
             }
-        }
-        finally
-        {
+        } finally {
             ReactiveServiceRegistryBuilder.destroy(registry);
         }
         System.out.println("EntityAssist PostgreSQL query passed");
     }
 
-    private static String requiredEnvironment(String name)
-    {
+    private static String requiredEnvironment(String name) {
         String value = System.getenv(name);
-        if (value == null || value.isBlank())
-        {
+        if (value == null || value.isBlank()) {
             throw new IllegalArgumentException("Set " + name + " before running --postgres");
         }
         return value;
