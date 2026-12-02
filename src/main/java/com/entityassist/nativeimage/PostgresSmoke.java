@@ -22,6 +22,7 @@ final class PostgresSmoke {
                 .applySetting("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect")
                 .applySetting("hibernate.boot.allow_jdbc_metadata_access", false)
                 .applySetting("jakarta.persistence.validation.mode", "none")
+                .applySetting(org.hibernate.cfg.AccessorSettings.ACCESSOR_STRATEGY, "reflection")
                 .addService(BytecodeProvider.class, new BytecodeProviderImpl())
                 .build();
 
