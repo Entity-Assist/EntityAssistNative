@@ -1,6 +1,22 @@
 {
   "reflection": [
     {
+      "type": "org.hibernate.query.hql.internal.HqlLogging_$logger",
+      "methods": [{"name": "<init>", "parameterTypes": ["org.jboss.logging.Logger"]}]
+    },
+    {
+      "type": "org.hibernate.resource.beans.internal.BeansMessageLogger_$logger",
+      "methods": [{"name": "<init>", "parameterTypes": ["org.jboss.logging.Logger"]}]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ConvertJpaAnnotation",
+      "methods": [{"name": "<init>", "parameterTypes": ["jakarta.persistence.Convert", "org.hibernate.models.spi.ModelsContext"]}]
+    },
+    {
+      "type": "com.entityassist.nativeimage.PostgresSmoke$Observation",
+      "methods": [{"name": "<init>", "parameterTypes": ["java.lang.String", "java.time.LocalDate"]}]
+    },
+    {
       "type": "com.entityassist.BaseEntity"
     },
     {
@@ -37,6 +53,9 @@
       "type": "com.entityassist.nativeimage.SmokeRow",
       "fields": [
         {
+          "name": "observed"
+        },
+        {
           "name": "id"
         },
         {
@@ -52,6 +71,10 @@
     },
     {
       "type": "com.entityassist.nativeimage.SmokeRow_"
+    },
+    {
+      "type": "com.entityassist.converters.LocalDateAttributeConverter",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
     },
     {
       "type": "com.entityassist.nativeimage.package-info"
