@@ -2,9 +2,11 @@
 
 This project builds a standalone GraalVM executable with two smoke tests.
 The date test round-trips an ISO date through EntityAssist's JPA converter.
-The PostgreSQL test starts Hibernate Reactive, inserts two rows into a temporary
-table, and uses EntityAssist's criteria query builder to select and verify one
-row. The table is dropped when the transaction commits.
+The PostgreSQL test starts Hibernate Reactive and uses EntityAssist's criteria
+query builder to filter, sort and page four rows. It loads the selected leap date
+through the mapped EntityAssist converter. The temporary table drops on commit.
+A second transaction test commits one row, rolls back another on a propagated
+failure, verifies the result from a new session and drops its uniquely named table.
 
 ## Build
 
@@ -26,7 +28,7 @@ to the second Maven command.
 ## PostgreSQL smoke test
 
 Use a running PostgreSQL database and a user with permission to create temporary
-tables. Set `EA_POSTGRES_PASSWORD` in the environment before running the test.
+tables and ordinary tables. Set `EA_POSTGRES_PASSWORD` in the environment before running the test.
 
 ```sh
 EA_POSTGRES_URL=postgresql://127.0.0.1:5432/smoke \

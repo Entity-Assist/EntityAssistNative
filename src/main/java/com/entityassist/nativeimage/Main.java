@@ -1,9 +1,11 @@
 package com.entityassist.nativeimage;
 
 import com.entityassist.converters.LocalDateAttributeConverter;
+import com.entityassist.enumerations.ActiveFlag;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Set;
 
 public final class Main {
     private Main() {}
@@ -29,6 +31,12 @@ public final class Main {
         }
 
         var converter = new LocalDateAttributeConverter();
+        if (converter.convertToDatabaseColumn(null) != null || converter.convertToEntityAttribute(null) != null) {
+            throw new IllegalStateException("A null date must round-trip through both converter methods");
+        }
+        if (!ActiveFlag.activeFlagToStrings(ActiveFlag.getActiveRange()).equals(Set.of("Pending", "Active", "Current"))) {
+            throw new IllegalStateException("Unexpected active flag range");
+        }
         var sqlDate = converter.convertToDatabaseColumn(input);
         var result = converter.convertToEntityAttribute(sqlDate);
         if (!input.equals(result)) {
